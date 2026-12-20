@@ -1,5 +1,8 @@
 import { NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
+import { Resend } from 'resend';
+
+const FROM = 'Bala Hissar <bookings@mybalahissar.co.uk>';
+const RESTAURANT_INBOX = process.env.EMAIL_USER!; // contact@mybalahissar.co.uk
 
 export async function POST(request: Request) {
     try {
@@ -14,25 +17,11 @@ export async function POST(request: Request) {
             );
         }
 
-        // 2. Setup Nodemailer (Microsoft 365)
-        const transporter = nodemailer.createTransport({
-            host: 'smtp.office365.com',
-            port: 587,
-            secure: false, // TLS
-            auth: {
-                user: process.env.EMAIL_USER,
-                pass: process.env.EMAIL_PASS,
-            },
-            tls: {
-                ciphers: 'SSLv3',
-                rejectUnauthorized: false,
-            },
-        });
-
-        // 3. Construct Email
+        // 2. Construct Email (internal notification)
         const mailOptions = {
-            from: `"Bala Hissar" <${process.env.EMAIL_USER}>`,
-            to: process.env.EMAIL_USER, // Internal notification only
+            from: FROM,
+            to: RESTAURANT_INBOX,
+            replyTo: email,
             subject: `Website Enquiry: ${enquiryType}`,
             html: `
                 <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 0 auto; padding: 40px; border: 1px solid #C5A059; border-radius: 20px; background-color: #0B1C2C; color: #F5F5F5;">
@@ -87,10 +76,11 @@ export async function POST(request: Request) {
             `,
         };
 
-        // 4. Customer Confirmation Email
+        // 3. Customer Confirmation Email
         const customerMailOptions = {
-            from: `"Bala Hissar" <${process.env.EMAIL_USER}>`,
+            from: FROM,
             to: email,
+            replyTo: RESTAURANT_INBOX,
             subject: 'Enquiry form details',
             html: `
                 <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 0 auto; padding: 40px; border: 1px solid #C5A059; border-radius: 20px; background-color: #0B1C2C; color: #F5F5F5;">
@@ -129,11 +119,17 @@ export async function POST(request: Request) {
             `,
         };
 
-        // 5. Send both emails
-        await Promise.all([
-            transporter.sendMail(mailOptions),
-            transporter.sendMail(customerMailOptions)
+        // 4. Send both emails
+        const resend = new Resend(process.env.RESEND_API_KEY);
+        // Resend returns { data, error } instead of throwing, so check explicitly.
+        const results = await Promise.all([
+            resend.emails.send(mailOptions),
+            resend.emails.send(customerMailOptions)
         ]);
+        const failed = results.find(r => r.error);
+        if (failed?.error) {
+            throw new Error(`Resend error: ${failed.error.name} - ${failed.error.message}`);
+        }
 
         return NextResponse.json({ message: 'Enquiry sent successfully' }, { status: 200 });
 

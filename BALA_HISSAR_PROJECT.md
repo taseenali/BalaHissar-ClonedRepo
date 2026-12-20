@@ -1,7 +1,6 @@
 # Bala Hissar — Project Context Document
 
-> **This document provides the complete technical and business context for the Bala Hissar restaurant website.**  
-> Give this to both **Claude** (Planner) and **Deepseek** (Coder) when continuing work on this project in Cursor.
+> **This document provides the complete technical and business context for the Bala Hissar restaurant website.**
 
 ---
 
@@ -30,7 +29,7 @@
 | **Styling** | Tailwind CSS v4 + Vanilla CSS | 4.1+ |
 | **Animations** | Framer Motion | 12.29+ |
 | **Icons** | Lucide React | 1.7+ |
-| **Email** | Nodemailer (Microsoft 365 SMTP) | 8.0+ |
+| **Email** | Resend (email API) | 6.x |
 | **Forms** | React Hook Form + Zod | 7.71+ / 4.3+ |
 | **Build** | `next build` → Vercel | — |
 | **Package Manager** | npm | — |
@@ -147,15 +146,17 @@ bala-hissar-restaurant---production-ready-system/
 
 ## 5. Email System
 
-### SMTP Configuration
+### Sending Configuration
 
 | Setting | Value |
 |---|---|
-| **Provider** | Microsoft 365 |
-| **Host** | `smtp.office365.com` |
-| **Port** | 587 (TLS) |
-| **Sender** | `"Bala Hissar" <contact@mybalahissar.co.uk>` |
-| **Auth** | `EMAIL_USER` + `EMAIL_PASS` environment variables |
+| **Provider** | Resend (email API), domain `mybalahissar.co.uk` verified, EU region |
+| **Sender** | `Bala Hissar <bookings@mybalahissar.co.uk>` (send-only address, no mailbox) |
+| **Restaurant inbox** | `EMAIL_USER` (contact@mybalahissar.co.uk, Microsoft 365) |
+| **Reply-to** | Restaurant emails reply to the customer; customer emails reply to the restaurant inbox |
+| **Auth** | `RESEND_API_KEY` environment variable |
+
+Resend DNS records (`resend._domainkey`, `send`, `rsend`, `_dmarc`) are managed at Zed Web Domains. Keep Resend's "receiving" switched off: incoming email stays on Microsoft 365.
 
 ### Email Flows
 
@@ -282,7 +283,7 @@ Set these in **Vercel Dashboard → Settings → Environment Variables** for pro
 
 ```env
 EMAIL_USER=contact@mybalahissar.co.uk
-EMAIL_PASS=[Microsoft 365 account password]
+RESEND_API_KEY=[Resend API key, starts with re_]
 ```
 
 For local development, these are in `.env.local` (gitignored).

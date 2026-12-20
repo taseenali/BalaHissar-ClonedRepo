@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
+import { Resend } from 'resend';
 import { BOOKINGS_ENABLED } from '@/data/bookingStatus';
+
+const FROM = 'Bala Hissar <bookings@mybalahissar.co.uk>';
+const RESTAURANT_INBOX = process.env.EMAIL_USER!; // contact@mybalahissar.co.uk
 
 function getBradfordInfo() {
     const now = new Date();
@@ -58,27 +61,13 @@ export async function POST(request: Request) {
             return NextResponse.json({ success: false, error: 'Same-day dinner bookings are only available until 4:00 PM.' }, { status: 400 });
         }
 
-        // 3. Setup Nodemailer (Microsoft 365)
-        const transporter = nodemailer.createTransport({
-            host: 'smtp.office365.com',
-            port: 587,
-            secure: false, // TLS
-            auth: {
-                user: process.env.EMAIL_USER,
-                pass: process.env.EMAIL_PASS,
-            },
-            tls: {
-                ciphers: 'SSLv3',
-                rejectUnauthorized: false,
-            },
-        });
-
         const bradfordTimestamp = new Date().toLocaleString('en-GB', { timeZone: 'Europe/London' });
 
         // 4. Internal Notification (To Restaurant)
         const restaurantMailOptions = {
-            from: `"Bala Hissar" <${process.env.EMAIL_USER}>`,
-            to: process.env.EMAIL_USER,
+            from: FROM,
+            to: RESTAURANT_INBOX,
+            replyTo: email,
             subject: 'Table Booking Details',
             html: `
                 <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 0 auto; padding: 40px; border: 1px solid #C5A059; border-radius: 20px; background-color: #0B1C2C; color: #F5F5F5;">
@@ -134,8 +123,9 @@ export async function POST(request: Request) {
 
         // 5. Customer Confirmation Email
         const customerMailOptions = {
-            from: `"Bala Hissar" <${process.env.EMAIL_USER}>`,
+            from: FROM,
             to: email,
+            replyTo: RESTAURANT_INBOX,
             subject: 'Table Booking Details',
             text: `Hi ${name},
 
@@ -185,10 +175,16 @@ Bala Hissar Restaurant`,
         };
 
         // 6. Send both emails
-        await Promise.all([
-            transporter.sendMail(restaurantMailOptions),
-            transporter.sendMail(customerMailOptions)
+        const resend = new Resend(process.env.RESEND_API_KEY);
+        // Resend returns { data, error } instead of throwing, so check explicitly.
+        const results = await Promise.all([
+            resend.emails.send(restaurantMailOptions),
+            resend.emails.send(customerMailOptions)
         ]);
+        const failed = results.find(r => r.error);
+        if (failed?.error) {
+            throw new Error(`Resend error: ${failed.error.name} - ${failed.error.message}`);
+        }
 
         return NextResponse.json({ success: true });
     } catch (error) {
