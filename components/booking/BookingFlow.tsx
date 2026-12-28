@@ -57,39 +57,29 @@ function getSlotsForDate(dateStr: string): { label: string; slots: string[] }[] 
     const { dateStr: todayStr, hour: currentHour } = getBradfordInfo();
     const isToday = dateStr === todayStr;
 
-    if (isWeekend) {
-        const sections = [];
-        
-        // Breakfast Buffet: NEVER same day
-        if (!isToday) {
-            sections.push({ 
-                label: 'Breakfast Buffet – 10:00 AM to 2:00 PM', 
-                slots: generateTimeSlots(10, 0, 14, 0) 
-            });
-        }
-        
-        // Dinner Buffet: Same day only before 4 PM (16:00)
-        if (!isToday || currentHour < 16) {
-            sections.push({ 
-                label: 'Dinner Buffet – Specific Slots', 
-                slots: ['5:30 PM', '7:00 PM', '8:30 PM'] 
-            });
-        }
-        
-        return sections;
-    }
-    
-    // Weekdays
     const sections = [];
-    
-    // Dinner Buffet: Same day only before 4 PM (16:00)
-    if (!isToday || currentHour < 16) {
-        sections.push({ 
-            label: 'Dinner Buffet – 5:30 PM to 8:30 PM', 
-            slots: generateTimeSlots(17, 30, 20, 30) 
+
+    // Breakfast Buffet (served every day): NEVER same day
+    if (!isToday) {
+        sections.push({
+            label: 'Breakfast Buffet – 10:00 AM to 2:00 PM',
+            slots: generateTimeSlots(10, 0, 14, 0)
         });
     }
-    
+
+    // Dinner Buffet: Same day only before 4 PM (16:00)
+    if (!isToday || currentHour < 16) {
+        sections.push(isWeekend
+            ? {
+                label: 'Dinner Buffet – Specific Slots',
+                slots: ['5:30 PM', '7:00 PM', '8:30 PM']
+            }
+            : {
+                label: 'Dinner Buffet – 5:30 PM to 8:30 PM',
+                slots: generateTimeSlots(17, 30, 20, 30)
+            });
+    }
+
     return sections;
 }
 

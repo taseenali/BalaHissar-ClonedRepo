@@ -63,14 +63,14 @@ export default function HomePage() {
             {
                 '@type': 'OpeningHoursSpecification',
                 dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-                opens: '17:30',
-                closes: '22:00',
+                opens: '10:00',
+                closes: '15:00',
             },
             {
                 '@type': 'OpeningHoursSpecification',
-                dayOfWeek: ['Saturday', 'Sunday'],
-                opens: '10:00',
-                closes: '15:00',
+                dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+                opens: '17:30',
+                closes: '22:00',
             },
         ],
         menu: 'https://mybalahissar.co.uk/menu',
@@ -250,7 +250,7 @@ export default function HomePage() {
                             </div>
                         </motion.div>
 
-                        {/* 2. Breakfast Buffet (Weekend) */}
+                        {/* 2. Breakfast Buffet (Daily) */}
                         <motion.div
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -259,16 +259,16 @@ export default function HomePage() {
                             className="bg-gradient-to-br from-[#1E3A5F] to-[#0F2032] rounded-3xl p-6 md:p-8 border border-blue-400/10 relative overflow-hidden group shadow-xl"
                         >
                             <div className="absolute top-0 right-0 bg-white/10 text-white text-[10px] font-black px-4 py-2 rounded-bl-xl uppercase tracking-widest backdrop-blur-md">
-                                Weekends Only
+                                Served Daily
                             </div>
 
                             <h3 className="text-3xl font-serif text-white mb-2 italic underline underline-offset-8 decoration-white/10">Breakfast Buffet</h3>
-                            <p className="text-accent/70 mb-8 max-w-sm mt-4 italic">Awaken your senses with our traditional Pakistani weekend breakfast. A hearty, soul-warming spread crafted for perfect mornings.</p>
+                            <p className="text-accent/70 mb-8 max-w-sm mt-4 italic">Awaken your senses with our traditional Pakistani breakfast. A hearty, soul-warming spread crafted for perfect mornings.</p>
 
                             {/* Info Block */}
                             <div className="bg-white/5 rounded-xl p-6 border border-white/5 mb-10 hover:bg-white/10 transition-colors">
                                 <div className="text-center space-y-2">
-                                    <p className="text-lg text-primary font-bold">Every Saturday & Sunday</p>
+                                    <p className="text-lg text-primary font-bold">Every Day, Monday – Sunday</p>
                                     <p className="text-sm text-accent/80 uppercase tracking-widest">10:00 AM – 3:00 PM</p>
                                     <div className="w-12 h-px bg-primary/30 mx-auto my-4" />
                                     <div className="flex justify-center gap-8">

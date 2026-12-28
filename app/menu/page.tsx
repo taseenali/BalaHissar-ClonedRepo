@@ -44,7 +44,7 @@ export default function MenuPage() {
                 {/* 2. Breakfast Buffet */}
                 <MenuSection
                     title="Breakfast Buffet"
-                    timing="Available: 10:00 AM – 3:00 PM (Weekends)"
+                    timing="Available: 10:00 AM – 3:00 PM (Daily)"
                     description="Unlimited access to our traditional Pakistani breakfast spread."
                     categories={breakfastBuffetData.categories}
                     isBuffet

@@ -6,7 +6,7 @@ import ContactForm from '@/components/contact/ContactForm';
 
 export const metadata: Metadata = {
     title: 'Contact Us | Bala Hissar - Location, Phone & Opening Hours',
-    description: 'Visit Bala Hissar at 46-50 Highgate, Heaton, Bradford, BD9 4BE. Call 01274 780951 for reservations. Open Mon-Fri evenings and Sat-Sun all day (including breakfast). View our location on the map.',
+    description: 'Visit Bala Hissar at 46-50 Highgate, Heaton, Bradford, BD9 4BE. Call 01274 780951 for reservations. Open daily for breakfast (10 AM – 3 PM) and dinner (5:30 PM – 10 PM). View our location on the map.',
     alternates: {
         canonical: 'https://mybalahissar.co.uk/contact',
     },

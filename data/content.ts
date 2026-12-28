@@ -13,7 +13,7 @@ Guided by time-honored techniques, our culinary artisans use authentic charcoal 
   },
   openingHours: [
     { title: "Dinner Buffet", days: "Monday - Sunday", hours: "5:30 PM – 10:00 PM" },
-    { title: "Breakfast Buffet", days: "Saturday - Sunday", hours: "10:00 AM – 3:00 PM" },
+    { title: "Breakfast Buffet", days: "Monday - Sunday", hours: "10:00 AM – 3:00 PM" },
     { title: "Event Hall", days: "Booking Only", hours: "Custom Timings" }
   ],
   galleryCategories: {

@@ -197,7 +197,7 @@ All booking logic is timezone-locked to **Europe/London (Bradford, UK)**.
 | Meal | Days | Hours |
 |---|---|---|
 | **Dinner Buffet** | Monday – Sunday | 5:30 PM – 10:00 PM |
-| **Breakfast Buffet** | Saturday – Sunday | 10:00 AM – 3:00 PM |
+| **Breakfast Buffet** | Monday – Sunday | 10:00 AM – 3:00 PM |
 
 ### Booking Rules (Server-Side Enforced)
 

@@ -152,7 +152,7 @@ export const takeawayMenuData: MenuSection = {
 // BREAKFAST BUFFET
 export const breakfastBuffetData: MenuSection = {
   title: "Breakfast Buffet",
-  subtitle: "Unlimited Weekend Special",
+  subtitle: "Unlimited Daily Special",
   specialOffer: {
     adults: "£11.95",
     kidsUnder3: "Free",
